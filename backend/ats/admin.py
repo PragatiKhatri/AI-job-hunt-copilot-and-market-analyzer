@@ -24,9 +24,19 @@ class ResumeAnalysisAdmin(admin.ModelAdmin):
         "resume__user__email",
     )
 
+    readonly_fields = (
+        "resume",
+        "extracted_text",
+        "total_skills",
+        "analyzed_at",
+    )
+
     ordering = (
         "-analyzed_at",
     )
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(ExtractedSkill)
@@ -49,9 +59,19 @@ class ExtractedSkillAdmin(admin.ModelAdmin):
         "skill__category",
     )
 
+    readonly_fields = (
+        "analysis",
+        "skill",
+        "confidence_score",
+        "created_at",
+    )
+
     ordering = (
         "-created_at",
     )
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(ATSScore)
@@ -80,12 +100,21 @@ class ATSScoreAdmin(admin.ModelAdmin):
     )
 
     readonly_fields = (
+        "resume",
+        "job_role",
+        "score",
+        "skill_score",
+        "section_score",
+        "contact_score",
         "created_at",
     )
 
     ordering = (
         "-created_at",
     )
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(MissingSkill)
@@ -106,6 +135,14 @@ class MissingSkillAdmin(admin.ModelAdmin):
         "ats_score__resume__original_filename",
         "ats_score__job_role__title",
     )
+
+    readonly_fields = (
+        "ats_score",
+        "skill",
+    )
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(Recommendation)
@@ -129,7 +166,17 @@ class RecommendationAdmin(admin.ModelAdmin):
         "ats_score__job_role__title",
     )
 
+    readonly_fields = (
+        "ats_score",
+        "title",
+        "description",
+        "priority",
+    )
+
     ordering = (
         "priority",
         "id",
     )
+
+    def has_add_permission(self, request):
+        return False

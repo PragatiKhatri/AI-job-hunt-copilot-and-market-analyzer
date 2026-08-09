@@ -5,6 +5,7 @@ from .models import Course, CourseRecommendation
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
+
     list_display = (
         "title",
         "provider",
@@ -29,11 +30,19 @@ class CourseAdmin(admin.ModelAdmin):
         "skill__name",
     )
 
-    ordering = ("skill__name", "title")
+    autocomplete_fields = (
+        "skill",
+    )
+
+    ordering = (
+        "skill__name",
+        "title",
+    )
 
 
 @admin.register(CourseRecommendation)
 class CourseRecommendationAdmin(admin.ModelAdmin):
+
     list_display = (
         "course",
         "ats_score",
@@ -51,6 +60,21 @@ class CourseRecommendationAdmin(admin.ModelAdmin):
         "course__title",
         "course__skill__name",
         "ats_score__resume__original_filename",
+        "ats_score__resume__user__email",
+        "ats_score__job_role__title",
     )
 
-    ordering = ("priority", "-recommended_at")
+    readonly_fields = (
+        "course",
+        "ats_score",
+        "priority",
+        "recommended_at",
+    )
+
+    ordering = (
+        "priority",
+        "-recommended_at",
+    )
+
+    def has_add_permission(self, request):
+        return False
