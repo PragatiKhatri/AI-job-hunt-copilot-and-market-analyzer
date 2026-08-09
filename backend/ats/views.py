@@ -71,7 +71,20 @@ def analysis_result(request, resume_id):
         .order_by("-score")
     )
 
+    # Best matching role is selected by default
     selected_score = ats_scores.first()
+
+    # Allow the user to compare the same resume
+    # against another available job role.
+    role_id = request.GET.get("role")
+
+    if role_id:
+        selected_score = (
+            ats_scores
+            .filter(job_role_id=role_id)
+            .first()
+        ) or selected_score
+    # selected_score = ats_scores.first()
 
     analysis = getattr(
         resume,
@@ -200,15 +213,84 @@ def analysis_result(request, resume_id):
 
 @login_required
 def analysis_list(request):
-    resumes = (
+    resumes = list(
         Resume.objects
         .filter(user=request.user)
         .select_related("analysis")
+        .prefetch_related(
+            "ats_scores__job_role",
+            "ats_scores__missing_skills",
+        )
         .order_by("-uploaded_at")
     )
 
+    analyzed_count = 0
+    latest_score = None
+    best_score = None
+
+    for resume in resumes:
+
+        # Get best ATS score for this resume
+        resume_scores = list(resume.ats_scores.all())
+
+        if resume_scores:
+            selected_score = max(
+                resume_scores,
+                key=lambda item: item.score
+            )
+
+            score = float(selected_score.score)
+
+            resume.display_score = score
+            resume.display_job_role = selected_score.job_role
+            resume.missing_skills_count = (
+                selected_score.missing_skills.count()
+            )
+
+            # Match label
+            score_details = get_score_details(score)
+
+            resume.score_label = score_details["label"]
+            resume.score_class = score_details["css_class"]
+
+            analyzed_count += 1
+
+            if best_score is None or score > best_score:
+                best_score = score
+
+        else:
+            resume.display_score = None
+            resume.display_job_role = None
+            resume.missing_skills_count = 0
+            resume.score_label = None
+            resume.score_class = None
+
+        # Extracted skills count
+        analysis = getattr(
+            resume,
+            "analysis",
+            None,
+        )
+
+        if analysis:
+            resume.extracted_skills_count = analysis.total_skills
+        else:
+            resume.extracted_skills_count = 0
+
+    # Latest resume that actually has an ATS score
+    for resume in resumes:
+        if resume.display_score is not None:
+            latest_score = resume.display_score
+            break
+
     context = {
         "resumes": resumes,
+
+        # Summary
+        "total_resumes": len(resumes),
+        "analyzed_count": analyzed_count,
+        "latest_score": latest_score,
+        "best_score": best_score,
     }
 
     return render(

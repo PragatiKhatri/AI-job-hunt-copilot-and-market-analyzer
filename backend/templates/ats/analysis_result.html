@@ -761,6 +761,173 @@ AI Resume Analysis Report
     line-height: 1.6;
 }
 
+.job-role-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+}
+
+.job-role-link:hover {
+    color: inherit;
+    text-decoration: none;
+}
+
+.job-score-card {
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.job-role-link:hover .job-score-card {
+    transform: translateY(-2px);
+    border-color: #c7d2fe;
+}
+
+.job-score-card.active {
+    border-color: #4f46e5;
+
+    background: #f8faff;
+
+    box-shadow:
+        0 0 0 2px
+        rgba(79, 70, 229, 0.08);
+}
+
+/* ==========================================
+   ATS SCORE BREAKDOWN
+========================================== */
+
+.ats-breakdown {
+    margin-top: 22px;
+    padding: 20px;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    background: #fbfcff;
+}
+
+.breakdown-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 18px;
+}
+
+.breakdown-header h3 {
+    margin: 0;
+
+    color: var(--dark);
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.breakdown-header span {
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.breakdown-list {
+    display: grid;
+    gap: 17px;
+}
+
+.breakdown-item {
+    display: grid;
+    gap: 8px;
+}
+
+.breakdown-label {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    font-size: 13px;
+}
+
+.breakdown-name {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    color: var(--text);
+    font-weight: 700;
+}
+
+.breakdown-weight {
+    padding: 4px 7px;
+
+    border-radius: 7px;
+
+    color: var(--primary);
+    background: #eef2ff;
+
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.breakdown-value {
+    color: var(--dark);
+
+    font-weight: 800;
+}
+
+.breakdown-track {
+    height: 9px;
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background: #e5e7eb;
+}
+
+.breakdown-fill {
+    height: 100%;
+
+    border-radius: inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--primary),
+            var(--secondary)
+        );
+}
+
+.breakdown-formula {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-top: 18px;
+    padding-top: 15px;
+
+    border-top: 1px solid var(--border);
+
+    color: var(--muted);
+
+    font-size: 12px;
+}
+
+.breakdown-formula strong {
+    color: var(--dark);
+
+    font-size: 14px;
+}
 
 .course-grid {
     display: grid;
@@ -1114,6 +1281,146 @@ AI Resume Analysis Report
     </div>
 
 </div>
+{% if selected_score %}
+
+    <div class="ats-breakdown">
+
+        <div class="breakdown-header">
+
+            <h3>
+                ATS Score Breakdown
+            </h3>
+
+            <span>
+                How your final score is calculated
+            </span>
+
+        </div>
+
+
+        <div class="breakdown-list">
+
+            <!-- SKILL SCORE -->
+
+            <div class="breakdown-item">
+
+                <div class="breakdown-label">
+
+                    <div class="breakdown-name">
+
+                        <span>Technical Skill Match</span>
+
+                        <span class="breakdown-weight">
+                            70% Weight
+                        </span>
+
+                    </div>
+
+                    <span class="breakdown-value">
+                        {{ selected_score.skill_score|floatformat:0 }}%
+                    </span>
+
+                </div>
+
+                <div class="breakdown-track">
+
+                    <div
+                        class="breakdown-fill"
+                        style="width: {{ selected_score.skill_score|default:0|floatformat:0 }}%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- SECTION SCORE -->
+
+            <div class="breakdown-item">
+
+                <div class="breakdown-label">
+
+                    <div class="breakdown-name">
+
+                        <span>Resume Completeness</span>
+
+                        <span class="breakdown-weight">
+                            20% Weight 
+                        </span>
+
+                    </div>
+
+                    <span class="breakdown-value">
+                        {{ selected_score.section_score|floatformat:0 }}%
+                    </span>
+
+                </div>
+
+                <div class="breakdown-track">
+
+                    <div
+                        class="breakdown-fill"
+                        style="width: {{ selected_score.section_score|default:0|floatformat:0 }}%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+
+            <!-- CONTACT SCORE -->
+
+            <div class="breakdown-item">
+
+                <div class="breakdown-label">
+
+                    <div class="breakdown-name">
+
+                        <span>Contact Information</span>
+
+                        <span class="breakdown-weight">
+                            10% Weight  
+                        </span>
+
+                    </div>
+
+                    <span class="breakdown-value">
+                        {{ selected_score.contact_score|floatformat:0 }}%
+                    </span>
+
+                </div>
+
+                <div class="breakdown-track">
+
+                    <div
+                        class="breakdown-fill"
+                        style="width: {{ selected_score.contact_score|default:0|floatformat:0 }}%;"
+                    ></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FINAL FORMULA -->
+
+        <div class="breakdown-formula">
+
+            <span>
+                70% Skills + 20% Sections + 10% Contact
+            </span>
+
+            <strong>
+                Final: {{ selected_score.score|floatformat:0 }}%
+            </strong>
+
+        </div>
+
+    </div>
+
+{% endif %}
             <div class="chart-container">
                 <canvas id="skillsChart"></canvas>
             </div>
@@ -1418,33 +1725,60 @@ AI Resume Analysis Report
                     </div>
 
                     {% if ats_scores %}
+
                         {% for ats in ats_scores %}
-                            <div class="job-role-item job-score-card">
 
-                                <div class="job-score-heading">
-                                    <h4>{{ ats.job_role.title }}</h4>
+                            <a
+                                href="{% url 'ats:analysis_result' resume.id %}?role={{ ats.job_role.id }}"
+                                class="job-role-link"
+                            >
 
-                                    <span class="job-role-score">
-                                        {{ ats.score|floatformat:0 }}%
-                                    </span>
+                                <div
+                                    class="
+                                        job-role-item
+                                        job-score-card
+                                        {% if selected_score.id == ats.id %}
+                                            active
+                                        {% endif %}
+                                    "
+                                >
+
+                                    <div class="job-score-heading">
+
+                                        <h4>
+                                            {{ ats.job_role.title }}
+                                        </h4>
+
+                                        <span class="job-role-score">
+                                            {{ ats.score|floatformat:0 }}%
+                                        </span>
+
+                                    </div>
+
+                                    <div class="progress-track">
+
+                                        <div
+                                            class="progress-fill good"
+                                            style="
+                                                --score-width:
+                                                {{ ats.score|default:0|floatformat:0 }}%;
+                                            "
+                                        ></div>
+
+                                    </div>
+
                                 </div>
 
-                                <div class="progress-track">
-                                    <div
-                                        class="progress-fill good"
-                                        style="
-                                            --score-width:
-                                            {{ ats.score|default:0|floatformat:0 }}%;
-                                        "
-                                    ></div>
-                                </div>
+                            </a>
 
-                            </div>
                         {% endfor %}
+
                     {% else %}
+
                         <div class="empty-state">
                             No job-role score is currently available.
                         </div>
+
                     {% endif %}
                 </section>
 
@@ -1542,6 +1876,14 @@ AI Resume Analysis Report
                         >
                             {% csrf_token %}
 
+                            {% if selected_score %}
+                                <input
+                                    type="hidden"
+                                    name="role"
+                                    value="{{ selected_score.job_role.id }}"
+                                >
+                            {% endif %}
+                            
                             <button
                                 type="submit"
                                 class="action-btn primary-btn"

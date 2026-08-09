@@ -60,7 +60,11 @@ class Command(BaseCommand):
                     level=item["level"],
                     duration="Self-paced",
                     is_free=item["is_free"],
-                    price=0,
+                    price=(
+                        0
+                        if item["is_free"]
+                        else None
+                    ),
                     rating=None,
                     is_active=True,
                 )

@@ -8,6 +8,7 @@ from .managers import UserManager
 class User(AbstractBaseUser, PermissionsMixin):
     full_name = models.CharField(max_length=150)
     email = models.EmailField(unique=True)
+    country_code = models.CharField(max_length=5,default="+91",)
     phone_number = models.CharField(max_length=15, blank=True)
 
     ROLE_CHOICES = (

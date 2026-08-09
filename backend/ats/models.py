@@ -34,12 +34,36 @@ class ATSScore(models.Model):
         on_delete=models.CASCADE
     )
 
+    # Final ATS score
     score = models.DecimalField(
         max_digits=5,
         decimal_places=2
     )
 
-    created_at = models.DateTimeField(auto_now_add=True)
+    # Weighted job-skill matching score
+    skill_score = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=0
+    )
+
+    # Resume section completeness score
+    section_score = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=0
+    )
+
+    # Contact information score
+    contact_score = models.DecimalField(
+        max_digits=5,
+        decimal_places=2,
+        default=0
+    )
+
+    created_at = models.DateTimeField(
+        auto_now_add=True
+    )
 
     def __str__(self):
         return f"{self.resume} - {self.job_role}"

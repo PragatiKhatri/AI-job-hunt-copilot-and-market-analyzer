@@ -54,9 +54,11 @@ def generate_pdf_report(request, resume_id):
         )
 
     try:
+        job_role_id = request.POST.get("role")
         PDFReportService.generate(
             user=request.user,
             resume_id=resume_id,
+            job_role_id=job_role_id,
         )
 
         messages.success(

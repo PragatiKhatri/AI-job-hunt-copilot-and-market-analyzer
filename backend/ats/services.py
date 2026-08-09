@@ -80,25 +80,48 @@ class ATSService:
 
         # ---------- Calculate ATS for Every Job ----------
 
+        # ---------- Calculate ATS for Every Job ----------
+
         jobs = JobRole.objects.all()
 
         for job in jobs:
 
-            required = [
+            required_skill_objects = list(
+                job.required_skills.select_related("skill")
+            )
+
+            required_skills = [
                 obj.skill
-                for obj in job.required_skills.select_related("skill")
+                for obj in required_skill_objects
             ]
 
-            score = ATSCalculator.calculate(
+            score_data = ATSCalculator.calculate(
                 found_skill_names,
-                required
+                required_skill_objects,
+                detected_sections=validation_result.get(
+                    "detected_sections",
+                    [],
+                ),
+                email_found=validation_result.get(
+                    "email_found",
+                    False,
+                ),
+                phone_found=validation_result.get(
+                    "phone_found",
+                    False,
+                ),
             )
 
             ats = ATSScore.objects.create(
                 resume=resume,
                 job_role=job,
-                score=score
+                score=score_data["final_score"],
+                skill_score=score_data["skill_score"],
+                section_score=score_data["section_score"],
+                contact_score=score_data["contact_score"],
             )
+
+            score = score_data["final_score"]
 
             # ---------- Missing Skills ----------
 
@@ -109,7 +132,7 @@ class ATSService:
 
             missing_skill_objects = []
 
-            for skill in required:
+            for skill in required_skills:
 
                 if skill.name.lower() not in found_lower:
 

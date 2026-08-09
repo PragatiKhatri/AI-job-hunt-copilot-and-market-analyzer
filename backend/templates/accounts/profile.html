@@ -1,132 +1,1208 @@
 {% extends "base.html" %}
 
 {% block title %}
-    My Profile | AI Career Assistant
+My Profile | AI Career Assistant
 {% endblock %}
+
 
 {% block content %}
 
-<div class="page-header">
+<section
+    class="profile-page"
+    id="profilePage"
+    data-has-errors="{% if form.errors %}true{% else %}false{% endif %}"
+>
 
-    <h1 class="page-title">
-        My Profile
-    </h1>
+    <!-- HEADER -->
 
-    <p class="page-description">
-        View your account and personal information.
-    </p>
+    <div class="profile-page-header">
 
-</div>
+        <div>
+            <span class="profile-eyebrow">
+                ACCOUNT SETTINGS
+            </span>
 
-<div class="app-card p-4">
+            <h1>My Profile</h1>
 
-    <div class="row align-items-center">
+            <p>
+                Manage your personal information
+                and account details.
+            </p>
+        </div>
 
-        <div class="col-md-auto mb-4 mb-md-0">
+        <button
+            type="button"
+            class="edit-profile-btn"
+            id="editProfileButton"
+        >
+            <i class="bi bi-pencil-square"></i>
+            Edit Profile
+        </button>
 
-            <div
-                class="d-flex align-items-center justify-content-center rounded-circle text-white fw-bold"
-                style="
-                    width: 110px;
-                    height: 110px;
-                    font-size: 2.5rem;
-                    background:
-                        linear-gradient(
-                            135deg,
-                            #2563eb,
-                            #4f46e5
-                        );
-                "
-            >
+    </div>
 
+
+    <!-- MAIN PROFILE CARD -->
+
+    <div class="profile-card">
+
+        <div class="profile-identity">
+
+            <div class="profile-avatar">
                 {{ user.full_name|slice:":1"|upper }}
+            </div>
+
+            <div class="profile-main-info">
+
+                <div class="profile-name-row">
+
+                    <h2>
+                        {{ user.full_name }}
+                    </h2>
+
+                    <span class="active-status">
+                        <span></span>
+                        Active Account
+                    </span>
+
+                </div>
+
+                <p>
+                    {{ user.get_role_display }}
+                </p>
+
+                <div class="profile-mini-meta">
+
+                    <span>
+                        <i class="bi bi-envelope-fill"></i>
+                        {{ user.email }}
+                    </span>
+
+                    <span>
+                        <i class="bi bi-calendar3"></i>
+                        Member since
+                        {{ user.created_at|date:"M Y" }}
+                    </span>
+
+                </div>
 
             </div>
 
         </div>
 
-        <div class="col-md">
 
-            <h3 class="fw-bold mb-1">
-                {{ user.full_name }}
-            </h3>
+        <!-- DETAILS -->
 
-            <p class="text-muted mb-4">
-                {{ user.get_role_display }}
-            </p>
+        <div
+            class="profile-details"
+            id="profileDetails"
+        >
 
-            <div class="row g-3">
+            <div class="info-card">
 
-                <div class="col-md-6">
-
-                    <div class="border rounded-3 p-3">
-
-                        <small class="text-muted d-block mb-1">
-                            Email Address
-                        </small>
-
-                        <strong>
-                            {{ user.email }}
-                        </strong>
-
-                    </div>
-
+                <div class="info-icon">
+                    <i class="bi bi-person-fill"></i>
                 </div>
 
-                <div class="col-md-6">
+                <div>
+                    <span>Full Name</span>
 
-                    <div class="border rounded-3 p-3">
-
-                        <small class="text-muted d-block mb-1">
-                            Phone Number
-                        </small>
-
-                        <strong>
-                            {{ user.phone_number|default:"Not provided" }}
-                        </strong>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-6">
-
-                    <div class="border rounded-3 p-3">
-
-                        <small class="text-muted d-block mb-1">
-                            Account Role
-                        </small>
-
-                        <strong>
-                            {{ user.get_role_display }}
-                        </strong>
-
-                    </div>
-
-                </div>
-
-                <div class="col-md-6">
-
-                    <div class="border rounded-3 p-3">
-
-                        <small class="text-muted d-block mb-1">
-                            Member Since
-                        </small>
-
-                        <strong>
-                            {{ user.created_at|date:"d M Y" }}
-                        </strong>
-
-                    </div>
-
+                    <strong>
+                        {{ user.full_name }}
+                    </strong>
                 </div>
 
             </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-envelope-fill"></i>
+                </div>
+
+                <div>
+                    <span>Email Address</span>
+
+                    <strong>
+                        {{ user.email }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-telephone-fill"></i>
+                </div>
+
+                <div>
+                    <span>Phone Number</span>
+
+                    <strong>
+                        {% if user.phone_number %}
+                            {{ user.country_code }} {{ user.phone_number }}
+                        {% else %}
+                            Not provided
+                        {% endif %}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+
+                <div>
+                    <span>Account Role</span>
+
+                    <strong>
+                        {{ user.get_role_display }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+
+                <div>
+                    <span>Member Since</span>
+
+                    <strong>
+                        {{ user.created_at|date:"d M Y" }}
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <div class="info-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+
+                <div>
+                    <span>Account Status</span>
+
+                    <strong class="status-text">
+                        Active
+                    </strong>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EDIT FORM -->
+
+        <div
+            class="edit-profile-section"
+            id="editProfileSection"
+        >
+
+            <div class="edit-section-header">
+
+                <div>
+                    <h3>Edit Personal Information</h3>
+
+                    <p>
+                        Keep your account information
+                        accurate and up to date.
+                    </p>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-edit-btn"
+                    id="cancelEditButton"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+            </div>
+
+
+            <form
+                method="post"
+                class="profile-form"
+            >
+
+                {% csrf_token %}
+
+
+                <div class="form-grid">
+
+                    <div class="profile-form-group">
+
+                        <label
+                            for="{{ form.full_name.id_for_label }}"
+                        >
+                            Full Name
+                        </label>
+
+                        {{ form.full_name }}
+
+                        {% for error in form.full_name.errors %}
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                    </div>
+
+
+                    <div class="profile-form-group">
+
+                        <label>
+                            Email Address
+                        </label>
+
+                        <div class="readonly-profile-field">
+
+                            <div>
+                                {{ user.email }}
+                            </div>
+
+                            <i
+                                class="bi bi-lock-fill"
+                                title="Login email cannot be changed"
+                            ></i>
+
+                        </div>
+
+                        <small>
+                            Your login email cannot be changed
+                            from your profile.
+                        </small>
+
+                    </div>
+
+
+                    <div class="profile-form-group phone-field-group">
+
+                        <label>
+                            Phone Number
+                        </label>
+
+                        <div class="professional-phone-input">
+
+                            <div class="country-code-field">
+                                {{ form.country_code }}
+                            </div>
+
+                            <div class="phone-number-field">
+                                {{ form.phone_number }}
+                            </div>
+
+                        </div>
+
+                        {% for error in form.country_code.errors %}
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                        {% for error in form.phone_number.errors %}
+                            <div class="field-error">
+                                {{ error }}
+                            </div>
+                        {% endfor %}
+
+                        <small>
+                            Select your country code and enter
+                            your mobile number without the country code.
+                        </small>
+
+                    </div>
+
+
+                    <div class="profile-form-group">
+
+                        <label>
+                            Account Role
+                        </label>
+
+                        <div class="readonly-profile-field">
+
+                            <div>
+                                {{ user.get_role_display }}
+                            </div>
+
+                            <i class="bi bi-lock-fill"></i>
+
+                        </div>
+
+                        <small>
+                            Account role is managed by the system.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions">
+
+                    <button
+                        type="button"
+                        class="cancel-btn"
+                        id="cancelEditButtonBottom"
+                    >
+                        Cancel
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-profile-btn"
+                    >
+                        <i class="bi bi-check-lg"></i>
+                        Save Changes
+                    </button>
+
+                </div>
+
+            </form>
 
         </div>
 
     </div>
 
-</div>
+
+    <!-- ACCOUNT INFO -->
+
+    <div class="account-note">
+
+        <div class="account-note-icon">
+            <i class="bi bi-shield-lock-fill"></i>
+        </div>
+
+        <div>
+
+            <h4>
+                Account Security
+            </h4>
+
+            <p>
+                Your account information is protected.
+                Keep your login credentials private and
+                use a strong password.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const editButton =
+            document.getElementById(
+                "editProfileButton"
+            );
+
+        const editSection =
+            document.getElementById(
+                "editProfileSection"
+            );
+
+        const profileDetails =
+            document.getElementById(
+                "profileDetails"
+            );
+
+        const cancelButton =
+            document.getElementById(
+                "cancelEditButton"
+            );
+
+        const cancelBottom =
+            document.getElementById(
+                "cancelEditButtonBottom"
+            );
+
+        const profilePage =
+            document.getElementById(
+                "profilePage"
+            );
+
+
+        function openEdit() {
+
+            profileDetails.style.display =
+                "none";
+
+            editSection.classList.add(
+                "show"
+            );
+
+            editButton.style.display =
+                "none";
+        }
+
+
+        function closeEdit() {
+
+            profileDetails.style.display =
+                "grid";
+
+            editSection.classList.remove(
+                "show"
+            );
+
+            editButton.style.display =
+                "inline-flex";
+        }
+
+
+        editButton.addEventListener(
+            "click",
+            openEdit
+        );
+
+
+        cancelButton.addEventListener(
+            "click",
+            closeEdit
+        );
+
+
+        cancelBottom.addEventListener(
+            "click",
+            closeEdit
+        );
+
+
+        if (
+            profilePage &&
+            profilePage.dataset.hasErrors === "true"
+        ) {
+            openEdit();
+        }
+
+    }
+);
+
+</script>
+
+{% endblock %}
+
+
+
+{% block css %}
+
+<style>
+
+.profile-page {
+    padding-bottom: 50px;
+}
+
+
+/* HEADER */
+
+.profile-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 24px;
+}
+
+
+.profile-eyebrow {
+    display: block;
+
+    margin-bottom: 6px;
+
+    color: #4f46e5;
+
+    font-size: 0.75rem;
+    font-weight: 800;
+
+    letter-spacing: 0.08em;
+}
+
+
+.profile-page-header h1 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+
+.profile-page-header p {
+    margin: 7px 0 0;
+
+    color: #6b7280;
+
+    font-size: 0.95rem;
+}
+
+
+.edit-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 17px;
+
+    border: 0;
+
+    border-radius: 11px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+
+    font-size: 0.88rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+/* MAIN CARD */
+
+.profile-card {
+    overflow: hidden;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 22px;
+
+    background: white;
+
+    box-shadow:
+        0 10px 30px
+        rgba(15, 23, 42, 0.05);
+}
+
+
+/* IDENTITY */
+
+.profile-identity {
+    display: flex;
+    align-items: center;
+
+    gap: 22px;
+
+    padding: 32px;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f8faff,
+            #ffffff
+        );
+
+    border-bottom: 1px solid #eef2f7;
+}
+
+
+.profile-avatar {
+    display: grid;
+    place-items: center;
+
+    width: 104px;
+    height: 104px;
+
+    flex-shrink: 0;
+
+    border-radius: 28px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5,
+            #7c3aed
+        );
+
+    font-size: 2.5rem;
+    font-weight: 800;
+
+    box-shadow:
+        0 15px 30px
+        rgba(79, 70, 229, 0.23);
+}
+
+
+.profile-main-info {
+    min-width: 0;
+}
+
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 12px;
+}
+
+
+.profile-name-row h2 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 1.7rem;
+    font-weight: 800;
+}
+
+
+.profile-main-info > p {
+    margin: 5px 0 12px;
+
+    color: #4f46e5;
+
+    font-size: 0.92rem;
+    font-weight: 700;
+}
+
+
+.active-status {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    padding: 6px 10px;
+
+    border-radius: 100px;
+
+    color: #166534;
+    background: #dcfce7;
+
+    font-size: 0.72rem;
+    font-weight: 700;
+}
+
+
+.active-status span {
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+
+    background: #22c55e;
+}
+
+
+.profile-mini-meta {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 18px;
+
+    color: #6b7280;
+
+    font-size: 0.82rem;
+}
+
+
+.profile-mini-meta span {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 7px;
+}
+
+
+/* DETAILS */
+
+.profile-details {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 16px;
+
+    padding: 28px 32px 32px;
+}
+
+
+.info-card {
+    display: flex;
+    align-items: center;
+
+    gap: 14px;
+
+    padding: 17px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 14px;
+
+    background: #ffffff;
+
+    transition:
+        border-color 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+
+.info-card:hover {
+    border-color: #c7d2fe;
+
+    box-shadow:
+        0 7px 18px
+        rgba(15, 23, 42, 0.05);
+}
+
+
+.info-icon {
+    display: grid;
+    place-items: center;
+
+    width: 42px;
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 12px;
+
+    color: #4f46e5;
+    background: #eef2ff;
+
+    font-size: 1rem;
+}
+
+
+.info-card span {
+    display: block;
+
+    margin-bottom: 3px;
+
+    color: #6b7280;
+
+    font-size: 0.77rem;
+}
+
+
+.info-card strong {
+    display: block;
+
+    color: #111827;
+
+    font-size: 0.91rem;
+    font-weight: 700;
+
+    word-break: break-word;
+}
+
+
+.status-text {
+    color: #15803d !important;
+}
+
+
+/* EDIT FORM */
+
+.edit-profile-section {
+    display: none;
+
+    padding: 30px 32px 32px;
+}
+
+
+.edit-profile-section.show {
+    display: block;
+}
+
+
+.edit-section-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    margin-bottom: 23px;
+}
+
+
+.edit-section-header h3 {
+    margin: 0;
+
+    color: #111827;
+
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+
+.edit-section-header p {
+    margin: 5px 0 0;
+
+    color: #6b7280;
+
+    font-size: 0.82rem;
+}
+
+
+.close-edit-btn {
+    display: grid;
+    place-items: center;
+
+    width: 35px;
+    height: 35px;
+
+    border: 0;
+
+    border-radius: 9px;
+
+    color: #64748b;
+    background: #f1f5f9;
+
+    cursor: pointer;
+}
+
+
+.form-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
+    gap: 18px;
+}
+
+
+.profile-form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    color: #374151;
+
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+
+.profile-input {
+    min-height: 44px;
+
+    border-color: #dfe3ea;
+
+    border-radius: 10px;
+
+    font-size: 0.88rem;
+}
+
+
+.profile-input:focus {
+    border-color: #6366f1;
+
+    box-shadow:
+        0 0 0 3px
+        rgba(99, 102, 241, 0.10);
+}
+
+
+.readonly-field {
+    display: flex;
+    align-items: center;
+
+    min-height: 44px;
+
+    padding: 0 13px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    color: #64748b;
+    background: #f8fafc;
+
+    font-size: 0.88rem;
+}
+
+
+.profile-form-group small {
+    display: block;
+
+    margin-top: 6px;
+
+    color: #94a3b8;
+
+    font-size: 0.72rem;
+}
+
+
+.field-error {
+    margin-top: 6px;
+
+    color: #dc2626;
+
+    font-size: 0.75rem;
+}
+
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+
+    gap: 10px;
+
+    margin-top: 24px;
+}
+
+
+.cancel-btn,
+.save-profile-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 7px;
+
+    padding: 10px 16px;
+
+    border-radius: 10px;
+
+    font-size: 0.82rem;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+
+.cancel-btn {
+    border: 1px solid #dfe3ea;
+
+    color: #374151;
+    background: white;
+}
+
+
+.save-profile-btn {
+    border: 0;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            #2563eb,
+            #4f46e5
+        );
+}
+
+
+/* SECURITY NOTE */
+
+.account-note {
+    display: flex;
+    align-items: flex-start;
+
+    gap: 14px;
+
+    margin-top: 20px;
+    padding: 18px;
+
+    border: 1px solid #dbeafe;
+
+    border-radius: 15px;
+
+    background: #f8fbff;
+}
+
+
+.account-note-icon {
+    display: grid;
+    place-items: center;
+
+    width: 40px;
+    height: 40px;
+
+    flex-shrink: 0;
+
+    border-radius: 11px;
+
+    color: #2563eb;
+    background: #dbeafe;
+}
+
+
+.account-note h4 {
+    margin: 0;
+
+    color: #1e3a8a;
+
+    font-size: 0.9rem;
+    font-weight: 750;
+}
+
+
+.account-note p {
+    margin: 4px 0 0;
+
+    color: #64748b;
+
+    font-size: 0.78rem;
+    line-height: 1.6;
+}
+
+.professional-phone-input {
+    display: grid;
+    grid-template-columns:
+        minmax(150px, 0.9fr)
+        minmax(180px, 1.5fr);
+
+    gap: 10px;
+}
+
+
+.professional-phone-input
+.form-select,
+.professional-phone-input
+.form-control {
+    min-height: 46px;
+
+    border-color: #dfe3ea;
+
+    border-radius: 10px;
+
+    font-size: 0.88rem;
+}
+
+
+.country-code-field {
+    min-width: 0;
+}
+
+
+.phone-number-field {
+    min-width: 0;
+}
+
+
+.readonly-profile-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+
+    min-height: 46px;
+
+    padding: 0 14px;
+
+    border: 1px solid #e5e7eb;
+
+    border-radius: 10px;
+
+    color: #64748b;
+
+    background: #f8fafc;
+
+    font-size: 0.88rem;
+}
+
+
+.readonly-profile-field i {
+    color: #94a3b8;
+
+    font-size: 0.78rem;
+}
+
+
+@media (max-width: 600px) {
+
+    .professional-phone-input {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .profile-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .edit-profile-btn {
+        width: 100%;
+        justify-content: center;
+    }
+
+
+    .profile-identity {
+        align-items: flex-start;
+        flex-direction: column;
+
+        padding: 24px;
+    }
+
+
+    .profile-details,
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    .profile-details,
+    .edit-profile-section {
+        padding:
+            22px;
+    }
+
+
+    .profile-name-row {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+
+    .cancel-btn,
+    .save-profile-btn {
+        width: 100%;
+    }
+
+}
+
+</style>
 
 {% endblock %}

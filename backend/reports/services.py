@@ -190,7 +190,7 @@ class PDFReportService:
 
     @classmethod
     @transaction.atomic
-    def generate(cls, user, resume_id):
+    def generate(cls, user, resume_id, job_role_id=None):
         resume = (
             Resume.objects
             .select_related("user")
@@ -204,7 +204,7 @@ class PDFReportService:
         if not resume:
             raise ValueError("Resume not found.")
 
-        selected_score = (
+        score_queryset = (
             ATSScore.objects
             .filter(resume=resume)
             .select_related(
@@ -218,9 +218,16 @@ class PDFReportService:
                 "course_recommendations__course__skill",
                 "job_role__required_skills__skill",
             )
-            .order_by("-score")
-            .first()
         )
+
+        if job_role_id:
+            selected_score = score_queryset.filter(
+                job_role_id=job_role_id
+            ).first()
+        else:
+            selected_score = score_queryset.order_by(
+                "-score"
+            ).first()
 
         if not selected_score:
             raise ValueError(
@@ -1931,7 +1938,7 @@ class PDFReportService:
             Paragraph(
                 (
                     "Courses selected according to missing skills "
-                    "for the best-matching job role."
+                    "for the selected job role."
                 ),
                 styles["SectionSubtitle"],
             )

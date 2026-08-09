@@ -1,9 +1,13 @@
-from django.shortcuts import render, redirect
 from django.contrib import messages
-from django.contrib.auth import login , logout
+from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
+from django.shortcuts import redirect, render
 
-from .forms import RegistrationForm, LoginForm
+from .forms import (
+    LoginForm,
+    ProfileUpdateForm,
+    RegistrationForm,
+)
 from .services import AuthenticationService
 
 
@@ -11,18 +15,24 @@ def register(request):
 
     if request.method == "POST":
 
-        form = RegistrationForm(request.POST)
+        form = RegistrationForm(
+            request.POST
+        )
 
         if form.is_valid():
 
-            AuthenticationService.register_user(form)
+            AuthenticationService.register_user(
+                form
+            )
 
             messages.success(
                 request,
-                "Registration completed successfully."
+                "Registration completed successfully.",
             )
 
-            return redirect("login")
+            return redirect(
+                "login"
+            )
 
     else:
 
@@ -38,31 +48,47 @@ def register(request):
         context,
     )
 
+
 def login_view(request):
 
     if request.method == "POST":
 
-        form = LoginForm(request.POST)
+        form = LoginForm(
+            request.POST
+        )
 
         if form.is_valid():
 
-            email = form.cleaned_data["email"]
-            password = form.cleaned_data["password"]
+            email = form.cleaned_data[
+                "email"
+            ]
 
-            user = AuthenticationService.login_user(
-                email,
-                password
+            password = form.cleaned_data[
+                "password"
+            ]
+
+            user = (
+                AuthenticationService
+                .login_user(
+                    email,
+                    password,
+                )
             )
 
             if user is not None:
 
-                login(request, user)
+                login(
+                    request,
+                    user,
+                )
 
-                return redirect("dashboard")
+                return redirect(
+                    "dashboard"
+                )
 
             messages.error(
                 request,
-                "Invalid email or password."
+                "Invalid email or password.",
             )
 
     else:
@@ -74,17 +100,46 @@ def login_view(request):
         "accounts/login.html",
         {
             "form": form
-        }
+        },
     )
+
 
 @login_required
 def profile(request):
+
+    if request.method == "POST":
+
+        form = ProfileUpdateForm(
+            request.POST,
+            instance=request.user,
+        )
+
+        if form.is_valid():
+
+            form.save()
+
+            messages.success(
+                request,
+                "Profile updated successfully.",
+            )
+
+            return redirect(
+                "profile"
+            )
+
+    else:
+
+        form = ProfileUpdateForm(
+            instance=request.user
+        )
+
     return render(
         request,
         "accounts/profile.html",
         {
-            "user": request.user
-        }
+            "user": request.user,
+            "form": form,
+        },
     )
 
 @login_required
@@ -92,13 +147,19 @@ def logout_view(request):
 
     if request.method == "POST":
 
-        logout(request)
+        logout(
+            request
+        )
 
         messages.success(
             request,
-            "You have been logged out successfully."
+            "You have been logged out successfully.",
         )
 
-        return redirect("login")
+        return redirect(
+            "login"
+        )
 
-    return redirect("dashboard")
+    return redirect(
+        "dashboard"
+    )
