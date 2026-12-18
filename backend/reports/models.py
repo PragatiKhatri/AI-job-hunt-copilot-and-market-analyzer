@@ -6,9 +6,8 @@ from resume.models import Resume
 
 class Report(models.Model):
     REPORT_TYPE_CHOICES = (
-        ("pdf", "PDF"),
-        ("excel", "Excel"),
-    )
+    ("pdf", "PDF"),
+)
 
     STATUS_CHOICES = (
         ("pending", "Pending"),

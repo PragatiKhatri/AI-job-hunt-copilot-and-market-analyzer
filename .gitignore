@@ -1,43 +1,11 @@
-# Virtual Environment
+venv/
 .venv/
-
-# Python
 __pycache__/
 *.py[cod]
-*.so
-
-# Django
+.env
+*.sqlite3
 db.sqlite3
 media/
+uploads/
 staticfiles/
-
-# Environment Variables
-.env
-backend/.env
-
-# macOS
 .DS_Store
-
-# VS Code
-.vscode/
-
-# Logs
-*.log
-
-# Python Packaging
-build/
-dist/
-*.egg-info/
-
-# Pytest
-.pytest_cache/
-
-# Coverage
-.coverage
-htmlcov/
-
-# IDE
-.idea/
-
-# Environment files
-.env.*

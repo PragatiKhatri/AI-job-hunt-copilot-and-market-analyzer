@@ -1,4 +1,4 @@
-# AI Career Assistant
+# AI Job Hunt Copilot and Market Analyzer
 
 AI Career Assistant is a Django-based intelligent resume analysis platform that helps users evaluate their resumes against multiple job roles, understand ATS compatibility, identify missing technical skills, receive personalized recommendations, discover relevant learning resources, and generate professional PDF reports.
 
