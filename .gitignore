@@ -8,4 +8,5 @@ db.sqlite3
 media/
 uploads/
 staticfiles/
+backend/staticfiles/
 .DS_Store
